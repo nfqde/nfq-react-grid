@@ -33,7 +33,7 @@ export const useDebug = () => {
             const toggleDebug = (e: KeyboardEvent) => {
                 if (e.ctrlKey && e.code === 'KeyD') {
                     e.preventDefault();
-                    // eslint-disable-next-line no-invalid-this
+
                     setDebug(oldDebug => (!oldDebug));
                 }
             };

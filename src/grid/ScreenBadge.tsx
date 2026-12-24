@@ -8,12 +8,12 @@ import styled from '@emotion/styled';
  * a `data-cy` attribute using a `testId`, commonly used in end-to-end testing with Cypress.
  */
 interface ComponentProps {
-     /**
-      * A test identifier for use with Cypress or other test frameworks.
-      * This will be applied as a `data-cy` attribute on the rendered element.
-      *
-      * @default 'ScreenBadge'
-      */
+    /**
+     * A test identifier for use with Cypress or other test frameworks.
+     * This will be applied as a `data-cy` attribute on the rendered element.
+     *
+     * @default 'ScreenBadge'
+     */
     testId?: string;
 }
 

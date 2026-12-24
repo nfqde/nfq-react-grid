@@ -1,4 +1,4 @@
-/* eslint-disable security/detect-object-injection, react/boolean-prop-naming, @typescript-eslint/consistent-indexed-object-style */
+/* eslint-disable @typescript-eslint/consistent-indexed-object-style */
 import type {ReactElement} from 'react';
 import React from 'react';
 
