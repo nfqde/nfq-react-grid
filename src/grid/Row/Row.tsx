@@ -1,4 +1,3 @@
-/* eslint-disable no-undefined */
 import type {ElementType} from 'react';
 import React, {forwardRef} from 'react';
 
@@ -26,7 +25,6 @@ import type {
     OrderObject,
     WithChildren
 } from '../../sharedTypes/componentTypes';
-
 
 interface ComponentProps {
     /** Defines the content alignment of the row. It takes a `AlignObject` or a `FlexAlign` type value. Its direction is dependent on the `direction` prop. */
@@ -137,7 +135,6 @@ interface RowElementProps {
     $order?: OrderObject | number;
 }
 
-/* eslint-disable indent */
 const RowElement = styled.div<RowElementProps>`
     box-sizing: border-box;
     display: flex;
@@ -153,4 +150,3 @@ const RowElement = styled.div<RowElementProps>`
     )}
     ${debugCss('row')}
 `;
-/* eslint-enable indent */

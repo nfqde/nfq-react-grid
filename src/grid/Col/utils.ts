@@ -91,9 +91,8 @@ export const calcPadding = ({$padding, $paddingLeft, $paddingRight}: CalcPadding
     let lastPaddingLeft: Padding;
     let lastPaddingRight: Padding;
     const mediaQuery = breakpointOrder.map(screenSize => {
-        // eslint-disable-next-line security/detect-object-injection
         const paddingLeft = $paddingLeft[screenSize];
-        // eslint-disable-next-line security/detect-object-injection
+
         const paddingRight = $paddingRight[screenSize];
 
         if (paddingLeft !== undefined) {
@@ -168,7 +167,6 @@ export const calcSizes = ({$sizes}: CalcSizesProps) => {
 
     if (Object.keys($sizes).length > 0) {
         const mediaQuery = breakpointOrder.map(screenSize => {
-            // eslint-disable-next-line security/detect-object-injection
             const size = $sizes[screenSize];
             let realSize: string;
 
@@ -251,7 +249,6 @@ export const calcOffset = ({$offset}: CalcOffsetProps) => {
     let lastOffset = 0;
     let lastRealOffset: string | undefined;
     const mediaQuery = breakpointOrder.map(screenSize => {
-        // eslint-disable-next-line security/detect-object-injection
         const currentOffset = $offset[screenSize];
 
         if (currentOffset) {

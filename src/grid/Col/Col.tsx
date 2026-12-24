@@ -1,4 +1,3 @@
-/* eslint-disable no-undefined */
 import type {ElementType} from 'react';
 import React, {forwardRef} from 'react';
 
@@ -52,7 +51,7 @@ interface ComponentProps extends BreakpointProps {
     offset?: OffsetObject | number;
     /** Sets the order this column should be in. It takes an `OrderObject` or a `number` value. */
     order?: OrderObject | number;
-     /** Sets the padding added to both sides of the column. It takes a `Padding` or a `PaddingObject` type value. */
+    /** Sets the padding added to both sides of the column. It takes a `Padding` or a `PaddingObject` type value. */
     padding?: Padding | PaddingObject;
     /** Sets the padding added to the left side of the column (Gets overwritten by padding). It takes a `Padding` or a `PaddingObject` type value. */
     paddingLeft?: Padding | PaddingObject;
@@ -202,7 +201,6 @@ interface ColElementProps {
     $sizes: SizesObject;
 }
 
-/* eslint-disable indent */
 const ColElement = styled.div<ColElementProps>`
     box-sizing: border-box;
     display: flex;
@@ -221,4 +219,3 @@ const ColElement = styled.div<ColElementProps>`
     )}
     ${debugCss('col')}
 `;
-/* eslint-enable indent */
