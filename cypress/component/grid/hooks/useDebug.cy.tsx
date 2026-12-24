@@ -18,10 +18,12 @@ describe('Test useDebug hook', () => {
     });
 
     it('should return the debug class after pressing strg+D', () => {
+        cy.window().then(win => cy.spy(win, 'addEventListener').as('addEventListener'));
         cy.mountHook(useDebug).then(({MockComponent, values}) => {
             cy.wrap(values).as('values');
             cy.mount(<MockComponent />);
         }).then(() => {
+            cy.get('@addEventListener').should('have.been.calledWith', 'keydown');
             cy.get('body').type('{ctrl}D');
         }).then(() => {
             cy.get('@values').should('have.property', 'current', 'debug');
