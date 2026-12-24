@@ -8,7 +8,6 @@ import type {WithChildren} from '../../sharedTypes/componentTypes';
 type ContextData = ReturnType<typeof useScreenSizeProvider>;
 
 const defaultData = {
-    // eslint-disable-next-line @nfq/no-magic-numbers
     screenSize: 'xxl' as Breakpoints,
     skeletonStore: {
         get: () => undefined,

@@ -71,11 +71,10 @@ export const calcAlignment = (
         // eslint-disable-next-line no-param-reassign
         cssProp = {xs: cssProp};
     }
-    // eslint-disable-next-line security/detect-object-injection
+
     const cssKey = cssKeys[prop];
 
     const mediaQuery = breakpointOrder.map(screenSize => {
-        // eslint-disable-next-line security/detect-object-injection
         const currentCssProp = (cssProp as AlignObject | JustifyObject | OrderObject)[screenSize];
 
         if (currentCssProp) {
