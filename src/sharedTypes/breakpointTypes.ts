@@ -27,7 +27,9 @@ type DefaultBreakpoints = ['lg' | 'md' | 'sm' | 'xl' | 'xs' | 'xxl'];
  * Extracts the breakpoint union from the `UserConfig` if available, falling back to the default breakpoints.
  * This type allows library consumers to override the available breakpoints through module augmentation.
  */
-type ExtractBreakpoints<T> = T extends {UserConfig: {Breakpoints: infer B}} ? B : DefaultBreakpoints;
+type ExtractBreakpoints<T> = T extends {UserConfig: {Breakpoints: infer B extends readonly string[]}}
+    ? B
+    : T extends {Breakpoints: infer B extends readonly string[]} ? B : DefaultBreakpoints;
 
 /**
  * The effective `Breakpoints` type used throughout the grid system.

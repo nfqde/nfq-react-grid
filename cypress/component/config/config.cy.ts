@@ -16,25 +16,19 @@ describe('createConfig', () => {
     it('merges defaults when config is empty', () => {
         const result = createConfig(breakpoints, {
             breakpoints: {},
-            container: {}
+            container: {md: 800, sm: 600, xs: 10}
         });
 
-        // @ts-expect-error
         expect(result.configType.baseSpacing).to.equal(defaultBaseSpacing);
         expect(result.configType.breakpoints).to.deep.equal({
             md: defaultBreakpoints.md,
             sm: defaultBreakpoints.sm,
             xs: defaultBreakpoints.xs
         });
-        // @ts-expect-error
         expect(result.configType.columnGap).to.deep.equal({xs: defaultColumnGap});
-        // @ts-expect-error
         expect(result.configType.columns).to.deep.equal({xs: defaultColumns});
-        // @ts-expect-error
         expect(result.configType.containerPadding).to.deep.equal({xs: defaultContainerPadding});
-        // @ts-expect-error
         expect(result.configType.skeleton).to.deep.equal(defaultSkeleton);
-        // @ts-expect-error
         expect(result.configType.skeletonDefault).to.equal(defaultSkeletonDefault);
     });
 
@@ -46,7 +40,7 @@ describe('createConfig', () => {
             columns: {md: 6, sm: 4, xs: 2},
             container: {md: 800, sm: 600, xs: 10},
             containerPadding: {md: 24, sm: 20, xs: 16},
-            debug: {highlight: {enabled: true}},
+            debug: {col: {outline: '#000000'}},
             skeleton: {
                 default: {
                     animation: {
@@ -63,7 +57,7 @@ describe('createConfig', () => {
                 }
             },
             skeletonDefault: 'default'
-        };
+        } as const;
 
         const result = createConfig(breakpoints, userConfig);
 
@@ -72,9 +66,20 @@ describe('createConfig', () => {
         expect(result.configType.columns).to.deep.equal(userConfig.columns);
         expect(result.configType.breakpoints).to.deep.equal(userConfig.breakpoints);
         expect(result.configType.containerPadding).to.deep.equal(userConfig.containerPadding);
-        expect(result.configType.debug.highlight.enabled).to.equal(true);
+        expect(result.configType.debug.col.outline).to.equal('#000000');
         expect(result.configType.skeleton).to.deep.equal(userConfig.skeleton);
         expect(result.configType.skeletonDefault).to.equal('default');
+    });
+
+    it('does not change the debug defaults for later configs', () => {
+        createConfig(breakpoints, {
+            container: {md: 800, sm: 600, xs: 10},
+            debug: {col: {outline: '#000000'}}
+        });
+
+        const result = createConfig(breakpoints, {container: {md: 800, sm: 600, xs: 10}});
+
+        expect(result.configType.debug.col.outline).to.equal('#ffffff');
     });
 
     it('writes breakpointOrder and breakpoints to configCache', () => {
@@ -99,7 +104,7 @@ describe('createConfig', () => {
         expect(styles).to.include('--nfq-grid-base-spacing');
         expect(styles).to.include(':root');
         expect(styles).to.include('--nfq-grid-screen-size');
-        expect(styles).to.include('--nfq-grid-debug-highlight-enabled');
+        expect(styles).to.include('--nfq-grid-debug-col-outline');
         expect(styles).to.include('--nfq-grid-skeleton');
     });
 });
