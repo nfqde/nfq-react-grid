@@ -1,4 +1,3 @@
-/* eslint-disable security/detect-object-injection */
 import {VAR_PREFIX} from '../config/defaults';
 
 import {configCache} from './cache';
@@ -45,17 +44,17 @@ export const generateRecursiveVars = <T extends RecursiveValues<ExtractedConfig>
     debug: T,
     prefix: string = VAR_PREFIX
 ): string => Object.entries(debug!).flatMap(
-        ([key, value]: [string, RecursiveValues<ExtractedConfig> | number | string | null]) => {
-            if (typeof value === 'object' && value !== null) {
-                return generateRecursiveVars(value, `${prefix}-${key}`);
-            }
-            if (value === null || value === undefined) {
-                return '';
-            }
-
-            return `--${prefix}-${key}: ${value};`;
+    ([key, value]: [string, RecursiveValues<ExtractedConfig> | number | string | null]) => {
+        if (typeof value === 'object' && value !== null) {
+            return generateRecursiveVars(value, `${prefix}-${key}`);
         }
-    ).join('');
+        if (value === null || value === undefined) {
+            return '';
+        }
+
+        return `--${prefix}-${key}: ${value};`;
+    }
+).join('');
 
 /**
  * Generates theme-based CSS variable declarations for skeleton loader configurations.
@@ -75,11 +74,11 @@ export const generateRecursiveVars = <T extends RecursiveValues<ExtractedConfig>
  * const skeleton = {
  *   light: {
  *     animation: {
- *       delay: 0,
- *       direction: 'ltr',
- *       duration: 1000,
+ *       delay: 0.02,
+ *       direction: 'normal',
+ *       duration: 1,
  *     },
- *     borderRadius: 4,
+ *     borderRadius: 0.4,
  *     colors: {
  *       base: '#eee',
  *       baseHighlight: '#f5f5f5',
@@ -88,11 +87,11 @@ export const generateRecursiveVars = <T extends RecursiveValues<ExtractedConfig>
  *   },
  *   dark: {
  *     animation: {
- *       delay: 200,
- *       direction: 'rtl',
- *       duration: 1200,
+ *       delay: 0.05,
+ *       direction: 'reverse',
+ *       duration: 1.2,
  *     },
- *     borderRadius: 6,
+ *     borderRadius: 0.6,
  *     colors: {
  *       base: '#333',
  *       baseHighlight: '#444',
@@ -105,8 +104,8 @@ export const generateRecursiveVars = <T extends RecursiveValues<ExtractedConfig>
  *
  * // Returns:
  * // :root {
- * //   --nfq-grid-skeleton-animation-delay: 0;
- * //   --nfq-grid-skeleton-animation-direction: ltr;
+ * //   --nfq-grid-skeleton-animation-delay: 0.02;
+ * //   --nfq-grid-skeleton-animation-direction: normal;
  * //   ...
  * // }
  * //
@@ -120,7 +119,7 @@ export const generateSkeletonVars = <T extends RecursiveValues<ExtractedConfig['
     skeleton: T,
     skeletonDefault: string
 ): string => Object.entries(skeleton).map(
-        ([theme, themeValues]) => (theme === skeletonDefault ? `
+    ([theme, themeValues]) => (theme === skeletonDefault ? `
             :root {
                 ${generateRecursiveVars(themeValues, `${VAR_PREFIX}-skeleton`)}
             }
@@ -129,7 +128,7 @@ export const generateSkeletonVars = <T extends RecursiveValues<ExtractedConfig['
                 ${generateRecursiveVars(themeValues, `${VAR_PREFIX}-skeleton`)}
             }
         `)
-    ).join('');
+).join('');
 
 /**
  * Generates global CSS custom properties for the responsive grid layout system used by `@nfq/react-grid`.
@@ -176,7 +175,7 @@ export const generateGridVars = (config: any) => {
         generateSubGridVars('base-spacing', `${realConfig.baseSpacing}rem`),
         generateSubGridVars('column-gap', remapWithPrefix(realConfig.columnGap as Record<Breakpoints, number>, 'px')),
         generateSubGridVars('columns', realConfig.columns as Record<Breakpoints, number>),
-        generateSubGridVars('container', remapWithPrefix(realConfig.container as Record<Breakpoints, number>, 'px')),
+        generateSubGridVars('container', remapWithPrefix(realConfig.container, 'px')),
         generateSubGridVars(
             'container-padding',
             remapWithPrefix(realConfig.containerPadding as Record<Breakpoints, number>, 'px')

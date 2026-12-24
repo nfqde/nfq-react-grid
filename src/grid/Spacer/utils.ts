@@ -76,13 +76,13 @@ export const calcSpacerInline = ({$isInline}: CalcSpacerInlineProps) => {
 interface CalcSpacerMeasuresProps {
     /**
      * The horizontal spacing size.
-     * Can be a single number (used as a multiplier or pixel value) or a `SpacerObject`
+     * Can be a single number (a multiplier of `baseSpacing`) or a `SpacerObject`
      * defining values per breakpoint. This controls horizontal space such as `margin-left` and `margin-right`.
      */
     $x?: SpacerObject | number;
     /**
      * The vertical spacing size.
-     * Can be a single number (used as a multiplier or pixel value) or a `SpacerObject`
+     * Can be a single number (a multiplier of `baseSpacing`) or a `SpacerObject`
      * defining values per breakpoint. This controls vertical space such as `margin-top` and `margin-bottom`.
      */
     $y?: SpacerObject | number;
@@ -121,7 +121,7 @@ interface CalcSpacerMeasuresProps {
  */
 export const calcSpacerMeasures = (
     propKey: 'x' | 'y'
-// eslint-disable-next-line security/detect-object-injection
+
 ) => ({[`$${propKey}` as const]: value}: CalcSpacerMeasuresProps) => {
     const {breakpointOrder} = configCache.get('breakpointConfig')!;
 
@@ -131,7 +131,6 @@ export const calcSpacerMeasures = (
     }
 
     const mediaQuery = breakpointOrder.map(screenSize => {
-        // eslint-disable-next-line security/detect-object-injection
         const currentValue = value[screenSize];
 
         if (currentValue !== undefined) {
@@ -171,8 +170,7 @@ interface CalcMaxSpacerMeasuresProps {
     $maxY?: SpacerObject | number;
     /**
      * The base horizontal spacing size.
-     * In a flex context, this is a multiplier of the `baseSpacing` value.
-     * In a non-flex context, it's treated as a raw pixel value. Accepts static or responsive values.
+     * A multiplier of the `baseSpacing` value, in flex and non-flex contexts alike. Accepts static or responsive values.
      */
     $x?: SpacerObject | number;
     /**
@@ -219,17 +217,15 @@ export const calcSpacerMaxValues = (
     propKey: 'x' | 'y'
 ) => ({$isNotStretching, ...componentProps}: CalcMaxSpacerMeasuresProps) => {
     const {breakpointOrder} = configCache.get('breakpointConfig')!;
-    // eslint-disable-next-line security/detect-object-injection
+
     let max = componentProps[spacerMaxCssKeys[propKey][0]];
-    // eslint-disable-next-line security/detect-object-injection
+
     let auto = componentProps[spacerMaxCssKeys[propKey][1]];
 
     if (typeof auto !== 'object') {
-        // eslint-disable-next-line no-param-reassign
         auto = {xs: auto};
     }
     if (typeof max !== 'object') {
-        // eslint-disable-next-line no-param-reassign
         max = {xs: max};
     }
     if (!Array.isArray($isNotStretching)) {
@@ -241,9 +237,8 @@ export const calcSpacerMaxValues = (
     let lastMax: number | undefined;
     let lastRealCss: number | string | null;
     const mediaQuery = breakpointOrder.map(screenSize => {
-        // eslint-disable-next-line security/detect-object-injection
         const currentAuto = auto[screenSize];
-        // eslint-disable-next-line security/detect-object-injection
+
         const currentMax = max[screenSize];
         const currentNoStretch = $isNotStretching.includes(screenSize);
 
@@ -261,7 +256,6 @@ export const calcSpacerMaxValues = (
         if (realMax !== undefined) {
             realCss = realMax;
         } else if (currentNoStretch) {
-            // eslint-disable-next-line @typescript-eslint/no-unnecessary-condition
             realCss = realAuto ?? null;
         } else if (lastRealCss) {
             realCss = 'initial';
