@@ -4,7 +4,7 @@
  * Otherwise, it returns `false`. This is useful for conditional types that depend
  * on whether a given type is fully optional or requires certain keys.
  */
-/* eslint-disable @typescript-eslint/consistent-indexed-object-style, @typescript-eslint/no-empty-object-type */
+
 export type IsFullyOptional<T> = keyof T extends never
     ? true
     : {[K in keyof T]-?: undefined extends T[K] ? never : K;}[keyof T] extends never
