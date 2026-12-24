@@ -12,9 +12,7 @@
 </p>
 
 <p align="center">
-  <a href="https://github.com/nfqde/nfq-react-grid/actions/workflows/eslint.yml"><img src="https://github.com/nfqde/nfq-react-grid/actions/workflows/eslint.yml/badge.svg" alt="ESLint" /></a>
-  <a href="https://github.com/nfqde/nfq-react-grid/actions/workflows/horusec.yml"><img src="https://github.com/nfqde/nfq-react-grid/actions/workflows/horusec.yml/badge.svg" alt="Horusec" /></a>
-  <a href="https://github.com/nfqde/nfq-react-grid/actions/workflows/cypress.yml"><img src="https://github.com/nfqde/nfq-react-grid/actions/workflows/cypress.yml/badge.svg" alt="Cypress Tests" /></a>
+  <a href="https://github.com/nfqde/nfq-react-grid/actions/workflows/ci.yml"><img src="https://github.com/nfqde/nfq-react-grid/actions/workflows/ci.yml/badge.svg" alt="CI" /></a>
 </p>
 
 ---
@@ -151,7 +149,7 @@ import { createConfig } from '@nfq/react-grid';
 
 export const breakpoints = ['xs', 'sm', 'md', 'lg', 'xl', 'xxl'] as const; // Add your Breakpoints and its sorting smallest to biggest.
 export const { configType, globalCss: globalGridCss } = createConfig(breakpoints, {
-  baseSpacing: 0.4,
+  baseSpacing: 0.5,
   breakpoints: {}, // ['xs', 'sm', 'md', 'lg', 'xl', 'xxl'] are defaulted and don't need to be defined. If your breakpoints are different you can define them here.
   container: {
     xs: 'fluid',
@@ -200,6 +198,8 @@ declare module '@nfq/react-grid' {
   }
 }
 ```
+
+With this declaration the components and helpers only accept your breakpoints, and the Skeleton's `variant` only accepts your skeleton names. The nested form `UserConfig: {Breakpoints: typeof breakpoints; Config: typeof configType}` (as in the project templates) works the same way. `configType` is the configuration as `createConfig` returns it, merged with the defaults.
 
 ## Usage
 
@@ -516,8 +516,8 @@ This component can get an text for every screensize and renders it accordingly. 
 | maxX            | [SpacerObject](#spacerobject)\|number  |          | The maximum horizontal spacing size in a flex container. This is a multiplication factor that is used with the `baseSpacing` property of the theme to calculate the maximum horizontal spacing value. It takes an [`SpacerObject`](#spacerobject) or a `number` value.                                                                                                                     |
 | maxY            | [SpacerObject](#spacerobject)\|number  |          | The maximum vertical spacing size in a flex container. This is a multiplication factor that is used with the `baseSpacing` property of the theme to calculate the maximum vertical spacing value. It takes an [`SpacerObject`](#spacerobject) or a `number` value.                                                                                                                         |
 | testId          | string                                 |          | TestId for cypress testing. (If applicable.) Can than be selected with data-cy="testId"                                                                                                                                                                                                                                                                                                    |
-| x               | [SpacerObject](#spacerobject)\|number  |          | The horizontal spacing size. In a flex container, this defines the base horizontal spacing value and is a multiplication factor that is used with the `baseSpacing` property of the theme to calculate the horizontal spacing value. In a non-flex container, this defines the actual horizontal spacing value in pixels. It takes an [`SpacerObject`](#spacerobject) or a `number` value. |
-| y               | [SpacerObject](#spacerobject)\|number  |          | The vertical spacing size. In a flex container, this defines the base vertical spacing value and is a multiplication factor that is used with the `baseSpacing` property of the theme to calculate the vertical spacing value. In a non-flex container, this defines the actual vertical spacing value in pixels. It takes an [`SpacerObject`](#spacerobject) or a `number` value.         |
+| x               | [SpacerObject](#spacerobject)\|number  |          | The horizontal spacing size. This is a multiplication factor that is used with the `baseSpacing` property of the theme to calculate the horizontal spacing value, in flex and non-flex containers alike. It takes an [`SpacerObject`](#spacerobject) or a `number` value.                                                                                                                  |
+| y               | [SpacerObject](#spacerobject)\|number  |          | The vertical spacing size. This is a multiplication factor that is used with the `baseSpacing` property of the theme to calculate the vertical spacing value, in flex and non-flex containers alike. It takes an [`SpacerObject`](#spacerobject) or a `number` value.                                                                                                                      |
 
 ### Skeleton
 
@@ -528,8 +528,9 @@ This component can get an text for every screensize and renders it accordingly. 
 | count         | Number                    |          | Defines the number of skeleton lines the component should render                        |
 | group         | String                    |          | To apply the delay on your skeleton use this property to add it to an delay group       |
 | height        | [Height](#height)\|Number |          | Sets the height of the skeleton.                                                        |
-| isLoading     | Boolean                   |          | Set to true to hide the child only on screen size xxl.                                  |
+| isLoading     | Boolean                   |          | Set to true to render the skeleton lines instead of the children.                       |
 | testId        | String                    |          | TestId for cypress testing. (If applicable.) Can than be selected with data-cy="testId" |
+| variant       | String                    |          | The skeleton variant, one of the keys of your config's `skeleton`. Defaults to `skeletonDefault`. |
 | width         | [Width](#width)\|Number   |          | Sets the width of the sceleton                                                          |
 
 ### Hidden
@@ -910,7 +911,7 @@ createConfig(breakpoints, {
         dark: {
             animation: {
                 delay: 0.02,
-                direction: 'ltr',
+                direction: 'normal',
                 duration: 1.8
             },
             borderRadius: 0.4,
@@ -923,7 +924,7 @@ createConfig(breakpoints, {
         light: {
             animation: {
                 delay: 0.02,
-                direction: 'ltr',
+                direction: 'reverse',
                 duration: 1.8
             },
             borderRadius: 0.4,
@@ -935,12 +936,14 @@ createConfig(breakpoints, {
         }
     },
     skeletonDefault: 'dark'
-};
+});
 ```
 
 ### Configuration Object
 
 If you dont define one or more of the screen sizes the defaults will get used for these.
+
+The object is type-checked against the breakpoints you pass: an unknown or misspelled key and a breakpoint that is not in your list are compile errors, at any depth, `container` needs a value for every breakpoint, and `skeletonDefault` has to be one of your skeleton names.
 
 ### baseSpacing
 
@@ -972,7 +975,7 @@ Defines the colors used for debug mode. You can define them for containers, rows
 
 ### skeleton
 
-This defines the behavior and styling of the skeleton component. Its possible to define custom variants. The default variants are an dark and light variant. You can define your own variants and use them in the skeleton component. If you change the default variants you have to define a default variant.
+This defines the behavior and styling of the skeleton component. Its possible to define custom variants. The default variants are an dark and light variant. You can define your own variants and use them in the skeleton component. If you change the default variants you have to define a default variant. In each variant `animation.duration` is the length of one cycle in seconds, `animation.delay` the offset in seconds between the skeletons of one group, `animation.direction` is `normal` or `reverse`, and `borderRadius` is in rem.
 
 ### skeletonDefault
 
