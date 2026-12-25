@@ -31,7 +31,6 @@ export const calcGap = ({$hasNoGap = false}: CalcGapProps) => {
     let lastColumnGapVar: string;
     let lastRowGap: string;
     const mediaQuery = breakpointOrder.map(screenSize => {
-        // eslint-disable-next-line security/detect-object-injection
         const gapConfig = $hasNoGap[screenSize];
 
         if (gapConfig !== undefined) {

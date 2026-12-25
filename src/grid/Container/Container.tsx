@@ -1,4 +1,3 @@
-/* eslint-disable no-undefined */
 import type {ElementType} from 'react';
 import React, {forwardRef} from 'react';
 
@@ -123,7 +122,6 @@ interface ContainerElementProps {
     $maxWidth?: SizesObject | number;
 }
 
-/* eslint-disable indent */
 const ContainerElement = styled.div<ContainerElementProps>`
     box-sizing: border-box;
     margin-left: auto;
@@ -140,4 +138,3 @@ const ContainerElement = styled.div<ContainerElementProps>`
     )}
     ${debugCss('container')}
 `;
-/* eslint-enable indent */
