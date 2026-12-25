@@ -94,7 +94,6 @@ export const calcDirection = (
     let lastDirection: FlexDirection;
     let lastDirectionString: string;
     const mediaQuery = breakpointOrder.map(screenSize => {
-        // eslint-disable-next-line security/detect-object-injection
         const currentDirection = $direction[screenSize];
         const currentWrap
             = ($hasNoWrap.includes(screenSize) || (currentDirection ?? lastDirection) === 'column')
