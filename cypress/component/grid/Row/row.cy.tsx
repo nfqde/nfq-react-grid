@@ -96,33 +96,23 @@ describe('Test Row component', () => {
         cy.getCy('RowId').should('have.css', 'row-gap', `${themeConfigs.defaultTheme.columnGap.xs!}px`);
 
         cy.viewport(Viewports.sm[0], Viewports.sm[1]);
-        // @ts-expect-error
         cy.getCy('RowId').should('have.css', 'column-gap', `${themeConfigs.defaultTheme.columnGap.sm!}px`);
-        // @ts-expect-error
         cy.getCy('RowId').should('have.css', 'row-gap', `${themeConfigs.defaultTheme.columnGap.sm!}px`);
 
         cy.viewport(Viewports.md[0], Viewports.md[1]);
-        // @ts-expect-error
         cy.getCy('RowId').should('have.css', 'column-gap', `${themeConfigs.defaultTheme.columnGap.md!}px`);
-        // @ts-expect-error
         cy.getCy('RowId').should('have.css', 'row-gap', `${themeConfigs.defaultTheme.columnGap.md!}px`);
 
         cy.viewport(Viewports.lg[0], Viewports.lg[1]);
-        // @ts-expect-error
         cy.getCy('RowId').should('have.css', 'column-gap', `${themeConfigs.defaultTheme.columnGap.lg!}px`);
-        // @ts-expect-error
         cy.getCy('RowId').should('have.css', 'row-gap', `${themeConfigs.defaultTheme.columnGap.lg!}px`);
 
         cy.viewport(Viewports.xl[0], Viewports.xl[1]);
-        // @ts-expect-error
         cy.getCy('RowId').should('have.css', 'column-gap', `${themeConfigs.defaultTheme.columnGap.xl!}px`);
-        // @ts-expect-error
         cy.getCy('RowId').should('have.css', 'row-gap', `${themeConfigs.defaultTheme.columnGap.xl!}px`);
 
         cy.viewport(Viewports.xxl[0], Viewports.xxl[1]);
-        // @ts-expect-error
         cy.getCy('RowId').should('have.css', 'column-gap', `${themeConfigs.defaultTheme.columnGap.xxl!}px`);
-        // @ts-expect-error
         cy.getCy('RowId').should('have.css', 'row-gap', `${themeConfigs.defaultTheme.columnGap.xxl!}px`);
     });
 
@@ -964,6 +954,7 @@ describe('Test Row component', () => {
     it('Renders debug mode if Strg+D is pressed', () => {
         const {globalCss} = createConfig(['xs', 'sm', 'md', 'lg', 'xl', 'xxl'], themeConfigs.defaultTheme);
 
+        cy.window().then(win => cy.spy(win, 'addEventListener').as('addEventListener'));
         cy.mount(
             <TestWrapper theme={globalCss}>
                 <Container>
@@ -973,6 +964,8 @@ describe('Test Row component', () => {
                 </Container>
             </TestWrapper>
         );
+
+        cy.get('@addEventListener').should('have.been.calledWith', 'keydown');
 
         cy.get('body').type('{ctrl}D');
 
@@ -983,6 +976,7 @@ describe('Test Row component', () => {
     it('Deactivates debug mode if Strg+D is pressed twice', () => {
         const {globalCss} = createConfig(['xs', 'sm', 'md', 'lg', 'xl', 'xxl'], themeConfigs.defaultTheme);
 
+        cy.window().then(win => cy.spy(win, 'addEventListener').as('addEventListener'));
         cy.mount(
             <TestWrapper theme={globalCss}>
                 <Container>
@@ -992,6 +986,8 @@ describe('Test Row component', () => {
                 </Container>
             </TestWrapper>
         );
+
+        cy.get('@addEventListener').should('have.been.calledWith', 'keydown');
 
         cy.get('body').type('{ctrl}D');
 

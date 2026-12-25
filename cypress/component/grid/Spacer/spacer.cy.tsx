@@ -278,6 +278,7 @@ describe('Test Spacer component', () => {
     it('Renders debug mode if Strg+D is pressed', () => {
         const {globalCss} = createConfig(['xs', 'sm', 'md', 'lg', 'xl', 'xxl'], themeConfigs.differentContainers);
 
+        cy.window().then(win => cy.spy(win, 'addEventListener').as('addEventListener'));
         cy.mount(
             <TestWrapper height={500} theme={globalCss}>
                 <Container>
@@ -289,6 +290,8 @@ describe('Test Spacer component', () => {
                 </Container>
             </TestWrapper>
         );
+
+        cy.get('@addEventListener').should('have.been.calledWith', 'keydown');
 
         cy.get('body').type('{ctrl}D');
 
@@ -299,6 +302,7 @@ describe('Test Spacer component', () => {
     it('Deactivates debug mode if Strg+D is pressed twice', () => {
         const {globalCss} = createConfig(['xs', 'sm', 'md', 'lg', 'xl', 'xxl'], themeConfigs.differentContainers);
 
+        cy.window().then(win => cy.spy(win, 'addEventListener').as('addEventListener'));
         cy.mount(
             <TestWrapper height={500} theme={globalCss}>
                 <Container>
@@ -310,6 +314,8 @@ describe('Test Spacer component', () => {
                 </Container>
             </TestWrapper>
         );
+
+        cy.get('@addEventListener').should('have.been.calledWith', 'keydown');
 
         cy.get('body').type('{ctrl}D');
 
