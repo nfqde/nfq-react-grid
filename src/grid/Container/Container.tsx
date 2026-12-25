@@ -4,9 +4,9 @@ import React, {forwardRef} from 'react';
 import styled from '@emotion/styled';
 
 import {mergeMediaQueries} from '../../utils/styling';
-import {useDebug} from '../hooks/useDebug';
 import {debugCss} from '../util/debugCss';
 
+import {useContainer} from './useContainer';
 import {calcContainerMaxWidth, calcContainerPadding, calcContainerSize} from './utils';
 
 import type {Breakpoints} from '../../sharedTypes/breakpointTypes';
@@ -93,7 +93,7 @@ const Container = forwardRef<HTMLDivElement, WithChildren<ComponentProps & Mouse
     testId,
     ...handler
 }, ref) => {
-    const classNames = [className, useDebug()];
+    const {classNames} = useContainer(className);
 
     return (
         <ContainerElement

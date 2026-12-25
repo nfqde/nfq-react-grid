@@ -4,12 +4,12 @@ import React from 'react';
 
 import styled from '@emotion/styled';
 
-import {useScreenSize} from '../hooks/useScreenSize';
-import {configCache} from '../utils/cache';
-import {media, mediaBetween} from '../utils/layout';
+import {media, mediaBetween} from '../../utils/layout';
 
-import type {Breakpoints} from '../sharedTypes/breakpointTypes';
-import type {BreakpointObject} from '../sharedTypes/componentTypes';
+import {useHidden} from './useHidden';
+
+import type {Breakpoints} from '../../sharedTypes/breakpointTypes';
+import type {BreakpointObject} from '../../sharedTypes/componentTypes';
 
 type BreakpointProps = {
     [key in Breakpoints]?: boolean;
@@ -64,8 +64,7 @@ interface ComponentProps extends BreakpointProps {
  * ```
  */
 const Hidden = ({children, isLoadingHtml = false, ...screenSizes}: ComponentProps) => {
-    const {breakpointOrder} = configCache.get('breakpointConfig')!;
-    const screenSize = useScreenSize();
+    const {breakpointOrder, screenSize} = useHidden();
 
     if (isLoadingHtml) {
         return <HiddenWrap $breakpointOrder={breakpointOrder} $classes={screenSizes}>{children}</HiddenWrap>;
@@ -73,6 +72,10 @@ const Hidden = ({children, isLoadingHtml = false, ...screenSizes}: ComponentProp
 
     return screenSizes[screenSize] ? null : children;
 };
+
+Hidden.displayName = 'Hidden';
+
+export {Hidden};
 
 interface HiddenWrapProps {
     $breakpointOrder: Breakpoints[];
@@ -96,7 +99,3 @@ const HiddenWrap = styled(
         return null;
     })}
 `;
-
-Hidden.displayName = 'Hidden';
-
-export {Hidden};

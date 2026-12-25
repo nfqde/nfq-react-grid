@@ -7,6 +7,7 @@ babel.config.js
 .eslintrc
 .eslintrc.js
 .eslintrc.json
+eslint.config.mjs
 
 # git
 .github

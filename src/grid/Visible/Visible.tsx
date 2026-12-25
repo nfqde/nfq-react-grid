@@ -4,12 +4,12 @@ import React from 'react';
 
 import styled from '@emotion/styled';
 
-import {useScreenSize} from '../hooks/useScreenSize';
-import {configCache} from '../utils/cache';
-import {media, mediaBetween} from '../utils/layout';
+import {media, mediaBetween} from '../../utils/layout';
 
-import type {Breakpoints} from '../sharedTypes/breakpointTypes';
-import type {BreakpointObject} from '../sharedTypes/componentTypes';
+import {useVisible} from './useVisible';
+
+import type {Breakpoints} from '../../sharedTypes/breakpointTypes';
+import type {BreakpointObject} from '../../sharedTypes/componentTypes';
 
 type BreakpointProps = {
     [key in Breakpoints]?: boolean;
@@ -66,8 +66,7 @@ interface ComponentProps extends BreakpointProps {
  * ```
  */
 const Visible = ({children, isLoadingHtml = false, ...screenSizes}: ComponentProps) => {
-    const {breakpointOrder} = configCache.get('breakpointConfig')!;
-    const screenSize = useScreenSize();
+    const {breakpointOrder, screenSize} = useVisible();
 
     if (isLoadingHtml) {
         return <VisibleWrap $breakpointOrder={breakpointOrder} $classes={screenSizes}>{children}</VisibleWrap>;
@@ -75,6 +74,10 @@ const Visible = ({children, isLoadingHtml = false, ...screenSizes}: ComponentPro
 
     return screenSizes[screenSize] ? children : null;
 };
+
+Visible.displayName = 'Visible';
+
+export {Visible};
 
 interface VisibleWrapProps {
     $breakpointOrder: Breakpoints[];
@@ -98,7 +101,3 @@ const VisibleWrap = styled(
         return null;
     })}
 `;
-
-Visible.displayName = 'Visible';
-
-export {Visible};

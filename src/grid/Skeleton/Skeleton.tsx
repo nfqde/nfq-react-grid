@@ -142,12 +142,6 @@ export {Skeleton};
 
 const Wrapper = styled.span``;
 
-interface SkeletonLineProps {
-    $height?: number | string;
-    $isCircle: boolean;
-    $width?: number | string;
-}
-
 const skeleton = keyframes`
     from {
         background-position: -60vw 0;
@@ -156,6 +150,12 @@ const skeleton = keyframes`
         background-position: 90vw 0;
     }
 `;
+
+interface SkeletonLineProps {
+    $height?: number | string;
+    $isCircle: boolean;
+    $width?: number | string;
+}
 
 const SkeletonLine = styled.span<SkeletonLineProps>`
     --skeleton-delay: 0s;

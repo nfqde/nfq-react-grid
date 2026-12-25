@@ -1,7 +1,5 @@
 /* eslint-disable @typescript-eslint/consistent-indexed-object-style */
-import {useScreenSize} from '../../hooks/useScreenSize';
-
-import {getResponsiveText} from './utils';
+import {useResponseText} from './useResponseText';
 
 import type {Breakpoints} from '../../sharedTypes/breakpointTypes';
 
@@ -34,8 +32,7 @@ type BreakpointProps = {
  * ```
  */
 const ResponsiveText = ({...texts}: BreakpointProps) => {
-    const screenSize = useScreenSize();
-    const text = getResponsiveText(texts, screenSize);
+    const {text} = useResponseText(texts);
 
     return text;
 };

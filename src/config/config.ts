@@ -83,7 +83,8 @@ export const createConfig = <
                         ?? defaultBreakpoints[curr]
                 }),
                 {} as Record<Breakpoints, number>
-            ), resolvedBreakpoints
+            ),
+            resolvedBreakpoints
         ),
         columnGap: mergeScreens(
             config.columnGap

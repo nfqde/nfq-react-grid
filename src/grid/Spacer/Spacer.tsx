@@ -3,9 +3,9 @@ import React from 'react';
 import styled from '@emotion/styled';
 
 import {mergeMediaQueries} from '../../utils/styling';
-import {useDebug} from '../hooks/useDebug';
 import {debugCss} from '../util/debugCss';
 
+import {useSpacer} from './useSpacer';
 import {calcSpacerInline, calcSpacerMaxValues, calcSpacerMeasures} from './utils';
 
 import type {Breakpoints} from '../../sharedTypes/breakpointTypes';
@@ -110,7 +110,7 @@ const Spacer = ({
     x,
     y
 }: ComponentProps) => {
-    const classNames = [className, useDebug()];
+    const {classNames} = useSpacer(className);
 
     return (
         <SpacerElement

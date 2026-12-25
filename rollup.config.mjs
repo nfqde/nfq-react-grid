@@ -1,18 +1,14 @@
-/* eslint-disable array-func/prefer-array-from */
 import babel from '@rollup/plugin-babel';
 import commonjs from '@rollup/plugin-commonjs';
 import resolve from '@rollup/plugin-node-resolve';
 import cleaner from 'rollup-plugin-cleaner';
 
 // eslint-disable-next-line import/extensions
-import pkg from './package.json' with { type: 'json' };
+import pkg from './package.json' with {type: 'json'};
 // eslint-disable-next-line import/extensions
 import yalcPublish from './rollupPlugins/yalcPublish.mjs';
 
-const globals = {
-    // react: 'React',
-    // 'styled-components': 'styled'
-};
+const globals = {};
 
 export default [
     {
@@ -25,6 +21,7 @@ export default [
             '@emotion/unitless',
             '@emotion/use-insertion-effect-with-fallbacks',
             '@emotion/utils',
+            'react/jsx-runtime',
             ...Object.keys({
                 ...pkg.dependencies,
                 ...pkg.devDependencies,
