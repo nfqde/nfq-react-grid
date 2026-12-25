@@ -37,18 +37,14 @@ export const getResponsiveText = (
     const {breakpointOrder} = configCache.get('breakpointConfig')!;
     const firstBreakpoint = breakpointOrder[0];
 
-    // eslint-disable-next-line security/detect-object-injection
     if (screenTexts[firstBreakpoint] === undefined) {
         throw new Error(`The ${firstBreakpoint} breakpoint must be defined.`);
     }
 
-    // eslint-disable-next-line security/detect-object-injection
     let text = screenTexts[firstBreakpoint];
 
     for (const size of breakpointOrder) {
-        // eslint-disable-next-line security/detect-object-injection
         if (screenTexts[size] !== null && screenTexts[size] !== undefined) {
-            // eslint-disable-next-line security/detect-object-injection
             text = screenTexts[size]!;
         }
         if (size === screenSize) {
