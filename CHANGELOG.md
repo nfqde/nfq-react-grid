@@ -2,6 +2,19 @@
 
 All notable changes to this project will be documented in this file. See [standard-version](https://github.com/conventional-changelog/standard-version) for commit guidelines.
 
+### [7.1.2](https://github.com/nfqde/nfq-react-grid/compare/v7.0.2...v7.1.2) (2026-12-25)
+
+
+### Features
+
+* **Config:** check the config input and type configType as the merged config ([#134](https://github.com/nfqde/nfq-react-grid/issues/134)) ([2255ae6](https://github.com/nfqde/nfq-react-grid/commit/2255ae62909581fbd057e008bfa522b394bb1886))
+
+
+### Bug Fixes
+
+* **Lint:** fix lints, update packages. ([#159](https://github.com/nfqde/nfq-react-grid/issues/159)) ([eabe4eb](https://github.com/nfqde/nfq-react-grid/commit/eabe4eb9a1ba1a5e885c03529ee783738511cb1e))
+* **Types:** resolve the container type import in the declarations ([#135](https://github.com/nfqde/nfq-react-grid/issues/135)) ([bf3081a](https://github.com/nfqde/nfq-react-grid/commit/bf3081a0db3b6fcc3c2eede38cff8cf71efcb5f6))
+
 ### [7.0.2](https://github.com/nfqde/nfq-react-grid/compare/v7.0.1...v7.0.2) (2026-06-14)
 
 
