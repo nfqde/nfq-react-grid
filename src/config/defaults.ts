@@ -1,11 +1,11 @@
 export const VAR_PREFIX = 'nfq-grid';
 export const defaultBaseSpacing = 0.5;
 export const defaultBreakpoints = {
-    lg: 992,
-    md: 769,
-    sm: 576,
-    xl: 1200,
     xs: 0,
+    sm: 576,
+    md: 769,
+    lg: 992,
+    xl: 1200,
     xxl: 1600
 };
 export const defaultColumnGap = 20;
@@ -62,5 +62,5 @@ export const defaultSkeleton = {
         }
     }
 };
-// eslint-disable-next-line @typescript-eslint/no-unnecessary-type-assertion
+
 export const defaultSkeletonDefault = 'dark' as const;

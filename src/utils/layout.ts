@@ -43,10 +43,8 @@ export const spacing = (space: number) => `calc(var(--nfq-grid-base-spacing) * $
  */
 export const getScreenSize = () => {
     if (typeof window === 'undefined') {
-        // eslint-disable-next-line @nfq/no-magic-numbers
         return configCache.get('breakpointConfig')!.breakpointOrder.at(-1)!;
     }
-    // eslint-disable-next-line react-hooks-ssr/react-hooks-global-ssr
     const screenSize = window.getComputedStyle(document.body)
         .getPropertyValue('--nfq-grid-screen-size')
         .replaceAll('\'', '')

@@ -1,4 +1,3 @@
-/* eslint-disable security/detect-object-injection */
 import {css} from '@emotion/react';
 
 import {defaultMediaQuery} from '../config/defaults';

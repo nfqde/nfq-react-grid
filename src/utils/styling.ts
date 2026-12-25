@@ -14,13 +14,12 @@ import {mediaInternal} from './helpers';
 export const mergeMediaQueries = <T extends object>(
     ...cssFunctions: ((arg: T) => (string | null)[] | null)[]
 ) => (props: T) => {
-        const {breakpointOrder} = configCache.get('breakpointConfig')!;
-        const mediaQueries = cssFunctions.map(cssFunction => cssFunction(props));
+    const {breakpointOrder} = configCache.get('breakpointConfig')!;
+    const mediaQueries = cssFunctions.map(cssFunction => cssFunction(props));
 
-        return breakpointOrder.map((screenSize, index) => {
-            // eslint-disable-next-line security/detect-object-injection
-            const mediaQuery = mediaQueries.map(query => query?.[index]).filter(Boolean).join('');
+    return breakpointOrder.map((screenSize, index) => {
+        const mediaQuery = mediaQueries.map(query => query?.[index]).filter(Boolean).join('');
 
-            return mediaQuery ? mediaInternal(screenSize)`${mediaQuery}` : null;
-        });
-    };
+        return mediaQuery ? mediaInternal(screenSize)`${mediaQuery}` : null;
+    });
+};
