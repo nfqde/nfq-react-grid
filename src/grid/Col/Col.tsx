@@ -4,11 +4,11 @@ import React, {forwardRef} from 'react';
 import styled from '@emotion/styled';
 
 import {mergeMediaQueries} from '../../utils/styling';
-import {useDebug} from '../hooks/useDebug';
 import {calcAlignment} from '../util/calcAlignment';
 import {calcDirection} from '../util/calcDirection';
 import {debugCss} from '../util/debugCss';
 
+import {useCol} from './useCol';
 import {calcOffset, calcPadding, calcSizes} from './utils';
 
 import type {Breakpoints} from '../../sharedTypes/breakpointTypes';
@@ -139,26 +139,7 @@ const Col = forwardRef<HTMLDivElement, WithChildren<ComponentProps & MouseEventH
     testId,
     ...sizes
 }, ref) => {
-    const classNames = [className, useDebug()];
-    const handler = {
-        onClick,
-        onContextMenu,
-        onDoubleClick,
-        onDrag,
-        onDragEnd,
-        onDragEnter,
-        onDragLeave,
-        onDragOver,
-        onDrop,
-        onMouseDown,
-        onMouseEnter,
-        onMouseLeave,
-        onMouseMove,
-        onMouseOut,
-        onMouseOver,
-        onMouseUp,
-        onScroll
-    };
+    const {classNames} = useCol(className);
 
     return (
         <ColElement
@@ -176,8 +157,23 @@ const Col = forwardRef<HTMLDivElement, WithChildren<ComponentProps & MouseEventH
             as={as}
             className={classNames.join(' ')}
             data-cy={testId}
-            // eslint-disable-next-line react/jsx-props-no-spreading
-            {...handler}
+            onClick={onClick}
+            onContextMenu={onContextMenu}
+            onDoubleClick={onDoubleClick}
+            onDrag={onDrag}
+            onDragEnd={onDragEnd}
+            onDragEnter={onDragEnter}
+            onDragLeave={onDragLeave}
+            onDragOver={onDragOver}
+            onDrop={onDrop}
+            onMouseDown={onMouseDown}
+            onMouseEnter={onMouseEnter}
+            onMouseLeave={onMouseLeave}
+            onMouseMove={onMouseMove}
+            onMouseOut={onMouseOut}
+            onMouseOver={onMouseOver}
+            onMouseUp={onMouseUp}
+            onScroll={onScroll}
         >
             {children}
         </ColElement>

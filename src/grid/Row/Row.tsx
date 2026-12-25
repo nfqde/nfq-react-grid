@@ -4,11 +4,11 @@ import React, {forwardRef} from 'react';
 import styled from '@emotion/styled';
 
 import {mergeMediaQueries} from '../../utils/styling';
-import {useDebug} from '../hooks/useDebug';
 import {calcAlignment} from '../util/calcAlignment';
 import {calcDirection} from '../util/calcDirection';
 import {debugCss} from '../util/debugCss';
 
+import {useRow} from './useRow';
 import {calcGap} from './utils';
 
 import type {Breakpoints} from '../../sharedTypes/breakpointTypes';
@@ -98,7 +98,7 @@ const Row = forwardRef<HTMLDivElement, WithChildren<ComponentProps & MouseEventH
     testId,
     ...handler
 }, ref) => {
-    const classNames = [className, useDebug()];
+    const {classNames} = useRow(className);
 
     return (
         <RowElement

@@ -1,8 +1,10 @@
 allowBuilds:
-  "@parcel/watcher": false
   core-js: false
   cypress: false
   esbuild: false
   yarn: false
 minimumReleaseAgeExclude:
   - "@nfq/*"
+  - webpack-cli@8.0.0
+  - webpack@5.114.4
+  - eslint-plugin-jsdoc@65.10.1
