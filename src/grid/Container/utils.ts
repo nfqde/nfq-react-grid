@@ -1,7 +1,7 @@
 import {configCache} from '../../utils/cache';
 
 import type {Breakpoints} from '../../sharedTypes/breakpointTypes';
-import type {SizesObject} from 'src/sharedTypes/componentTypes';
+import type {SizesObject} from '../../sharedTypes/componentTypes';
 
 /**
  * Props used to calculate responsive container padding behavior.
@@ -187,7 +187,6 @@ export const calcContainerMaxWidth = ({$maxWidth}: calcContainerMaxWidthProps) =
     }
 
     const mediaQuery = breakpointOrder.map(screenSize => {
-        // eslint-disable-next-line security/detect-object-injection
         const currentValue = $maxWidth[screenSize];
 
         if (currentValue !== undefined) {
