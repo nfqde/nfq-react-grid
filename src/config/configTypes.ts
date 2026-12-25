@@ -1,5 +1,5 @@
 import type {Breakpoints, SmartBreakpoints, UserConfig} from '../sharedTypes/breakpointTypes';
-import type {IsFullyOptional} from '../sharedTypes/helperTypes';
+import type {IsFullyOptional, RecursiveRequired} from '../sharedTypes/helperTypes';
 import type {PartialExceptFirstFromTuple} from '../sharedTypes/tupleTypes';
 
 /**
@@ -30,20 +30,20 @@ type SkeletonVariant = {
      */
     animation: {
         /**
-         * Delay in milliseconds before the animation starts.
+         * Delay in seconds between the skeletons of one group: each skeleton starts this much later than the one before.
          */
         delay: number;
         /**
-         * Direction in which the skeleton animation should play. Can be 'ltr' (left-to-right) or 'rtl' (right-to-left).
+         * Direction in which the skeleton animation plays, as CSS `animation-direction`: 'normal' or 'reverse'.
          */
         direction: 'normal' | 'reverse';
         /**
-         * Duration of the skeleton animation cycle in milliseconds.
+         * Duration of one skeleton animation cycle in seconds.
          */
         duration: number;
     };
     /**
-     * The border radius in pixels applied to the skeleton element.
+     * The border radius in rem applied to the skeleton element.
      */
     borderRadius: number;
     /**
@@ -99,8 +99,10 @@ interface ConfigBase<
     columns?: PartialExceptFirstFromTuple<BreakpointsTuple, Breakpoints>;
     /**
      * The width of the container per breakpoint, can be a fixed number or `fluid`.
+     * Every breakpoint of the configured breakpoint list needs a value; other known breakpoints are optional.
      */
-    container: Record<Breakpoints, number | 'fluid'>;
+    container: Record<BreakpointsTuple[number] & Breakpoints, number | 'fluid'>
+        & Partial<Record<Breakpoints, number | 'fluid'>>;
     /**
      * Padding inside containers per breakpoint.
      */
@@ -198,6 +200,43 @@ export type Config<
     BreakpointsTuple extends string[] = ['xs', 'sm', 'md', 'lg', 'xl', 'xxl']
 > = ConfigBase<SkeletonStyles, BreakpointsTuple> & BreakpointsProp<BreakpointsTuple>;
 
-type ExtractConfig<T> = T extends {UserConfig: {Config: infer B}} ? B : Required<Config<'dark' | 'light'>>;
+/**
+ * Rejects keys a config object has but the config shape does not know: each of them becomes `never`, so a misspelled or
+ * unknown top-level key, and a breakpoint that does not exist in a value per breakpoint, are compile errors.
+ * Other nested objects (`debug`, `skeleton`) are checked by TypeScript itself against the shape.
+ */
+export type ExactConfig<T, Shape> = Record<Exclude<keyof T, keyof Shape>, never>
+    & {[K in Extract<keyof T, PerBreakpointKeys>]?: Record<Exclude<keyof NonNullable<T[K]>, Breakpoints>, never>;};
+
+/**
+ * The config keys whose values are objects keyed by breakpoint.
+ */
+type PerBreakpointKeys = 'breakpoints' | 'columnGap' | 'columns' | 'container' | 'containerPadding';
+
+/**
+ * The skeleton style names of a config: the keys of its `skeleton` object, or the default styles when it has none.
+ */
+export type SkeletonNames<Conf> = Conf extends {skeleton: infer S} ? keyof S & string : 'dark' | 'light';
+
+/**
+ * The configuration as `createConfig` returns it, merged with the defaults.
+ * Values per breakpoint are keyed by the configured breakpoints; the first one is always present, the others only where
+ * the value changes. `skeleton` and `skeletonDefault` are the configured ones, or the defaults when none were given.
+ */
+export type MergedConfig<Conf, BreakpointsTuple extends readonly string[]> = {
+    baseSpacing: number;
+    breakpoints: PartialExceptFirstFromTuple<BreakpointsTuple, Breakpoints>;
+    columnGap: PartialExceptFirstFromTuple<BreakpointsTuple, Breakpoints>;
+    columns: PartialExceptFirstFromTuple<BreakpointsTuple, Breakpoints>;
+    container: PartialExceptFirstFromTuple<BreakpointsTuple, Breakpoints, number | 'fluid'>;
+    containerPadding: PartialExceptFirstFromTuple<BreakpointsTuple, Breakpoints>;
+    debug: RecursiveRequired<NonNullable<ConfigBase<string>['debug']>>;
+    skeleton: Conf extends {skeleton: infer S} ? S : Record<'dark' | 'light', SkeletonVariant>;
+    skeletonDefault: Conf extends {skeletonDefault: infer D} ? D : 'dark';
+};
+
+type ExtractConfig<T> = T extends {UserConfig: {Config: infer B}}
+    ? B
+    : T extends {Config: infer B} ? B : Required<Config<'dark' | 'light'>>;
 
 export type ExtractedConfig = ExtractConfig<UserConfig>;

@@ -17,9 +17,10 @@ import {
     VAR_PREFIX
 } from './defaults';
 
-import type {Config, ExtractedConfig} from './configTypes';
+import type {Config, ExactConfig, ExtractedConfig, MergedConfig, SkeletonNames} from './configTypes';
 import type {Breakpoints} from '../sharedTypes/breakpointTypes';
-import type {Mutable} from 'src/sharedTypes/helperTypes';
+import type {Mutable} from '../sharedTypes/helperTypes';
+import type {SerializedStyles} from '@emotion/react';
 
 /**
  * Creates a fully merged and themed configuration object for `@nfq/react-grid`, resolving all layout,
@@ -48,11 +49,11 @@ import type {Mutable} from 'src/sharedTypes/helperTypes';
  *   skeleton: {
  *     light: {
  *       animation: {
- *         delay: 0,
- *         direction: 'ltr',
- *         duration: 1200,
+ *         delay: 0.02,
+ *         direction: 'normal',
+ *         duration: 1.2,
  *       },
- *       borderRadius: 4,
+ *       borderRadius: 0.4,
  *       colors: {
  *         base: '#eee',
  *         baseHighlight: '#f5f5f5',
@@ -65,13 +66,12 @@ import type {Mutable} from 'src/sharedTypes/helperTypes';
  * ```
  */
 export const createConfig = <
-    Conf extends Config<SkeletonStyles, Mutable<BreakpointsTuple>>,
-    SkeletonStyles extends string,
-    const BreakpointsTuple extends readonly Breakpoints[] = ['xs', 'sm', 'md', 'lg', 'xl', 'xxl']
+    const Conf extends Config<SkeletonNames<Conf>, Mutable<BreakpointsTuple>>,
+    const BreakpointsTuple extends readonly Breakpoints[]
 >(
-        breakpoints: BreakpointsTuple,
-        config: Conf
-    ) => {
+    breakpoints: BreakpointsTuple,
+    config: Conf & ExactConfig<Conf, Config<SkeletonNames<Conf>, Mutable<BreakpointsTuple>>>
+): {configType: MergedConfig<Conf, Mutable<BreakpointsTuple>>; globalCss: SerializedStyles} => {
     const resolvedBreakpoints = breakpoints as Mutable<BreakpointsTuple>;
     const mergedConfig = {
         baseSpacing: config.baseSpacing ?? defaultBaseSpacing,
@@ -79,8 +79,8 @@ export const createConfig = <
             resolvedBreakpoints.reduce(
                 (acc, curr) => ({
                     ...acc,
-                    // eslint-disable-next-line security/detect-object-injection
-                    [curr]: config.breakpoints?.[curr as keyof typeof config.breakpoints] ?? defaultBreakpoints[curr]
+                    [curr]: (config.breakpoints as Partial<Record<Breakpoints, number>> | undefined)?.[curr]
+                        ?? defaultBreakpoints[curr]
                 }),
                 {} as Record<Breakpoints, number>
             ), resolvedBreakpoints
@@ -110,7 +110,7 @@ export const createConfig = <
             ),
             resolvedBreakpoints
         ),
-        debug: mergeDeep(defaultDebug, config.debug ?? {}),
+        debug: mergeDeep(mergeDeep({}, defaultDebug), config.debug ?? {}),
         skeleton: config.skeleton ?? defaultSkeleton,
         skeletonDefault: config.skeletonDefault ?? defaultSkeletonDefault
     };
@@ -121,7 +121,7 @@ export const createConfig = <
     });
 
     return {
-        configType: mergedConfig as unknown as Conf,
+        configType: mergedConfig as unknown as MergedConfig<Conf, Mutable<BreakpointsTuple>>,
         globalCss: css`
         ${generateGridVars(mergedConfig)};
         :root {

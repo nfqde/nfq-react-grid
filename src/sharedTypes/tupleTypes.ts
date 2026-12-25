@@ -78,11 +78,5 @@ export type PartialExceptFirstFromTuple<
     Value = number
 > = (Head<Tuple> extends ValidKeys
     ? Record<Head<Tuple>, Value> : {})
-    & (Tail<Tuple>[number] extends infer T
-        ? T extends string
-            ? T extends ValidKeys
-                ? Partial<Record<T, Value>>
-                : {}
-            : {}
-        : {})
-    & Partial<Record<Diff<ValidKeys, Tuple[number]>, Value>>;
+& Partial<Record<Extract<Tail<Tuple>[number], ValidKeys>, Value>>
+& Partial<Record<Diff<ValidKeys, Tuple[number]>, Value>>;
