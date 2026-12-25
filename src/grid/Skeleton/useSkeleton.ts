@@ -1,4 +1,3 @@
-/* eslint-disable security/detect-object-injection */
 import {useContext, useEffect, useRef, useSyncExternalStore} from 'react';
 
 import {v4 as uuid} from 'uuid';
@@ -72,7 +71,6 @@ export const useSkeleton = (count: number, group: string) => {
     useEffect(() => {
         if (group !== 'default') {
             document.querySelectorAll(`[data-skeletongroup="${group}"]`).forEach((element, index) => {
-                // eslint-disable-next-line react-hooks-ssr/react-hooks-global-ssr
                 const delay = window
                     .getComputedStyle(element)
                     .getPropertyValue('--nfq-grid-skeleton-animation-delay');

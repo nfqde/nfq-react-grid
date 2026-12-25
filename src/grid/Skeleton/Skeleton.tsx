@@ -1,4 +1,3 @@
-/* eslint-disable @typescript-eslint/no-unsafe-member-access */
 import type {ReactElement} from 'react';
 import React from 'react';
 

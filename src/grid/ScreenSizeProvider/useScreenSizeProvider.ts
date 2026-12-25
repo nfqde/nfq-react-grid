@@ -35,7 +35,6 @@ export const useScreenSizeProvider = () => {
         }
 
         return oldScreenSize;
-    // eslint-disable-next-line @nfq/no-magic-numbers
     }, breakpointOrder.at(-1)!);
 
     useEffect(() => {
