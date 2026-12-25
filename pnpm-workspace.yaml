@@ -1,0 +1,8 @@
+allowBuilds:
+  "@parcel/watcher": false
+  core-js: false
+  cypress: false
+  esbuild: false
+  yarn: false
+minimumReleaseAgeExclude:
+  - "@nfq/*"
