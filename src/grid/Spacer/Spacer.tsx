@@ -1,4 +1,3 @@
-/* eslint-disable no-undefined */
 import React from 'react';
 
 import styled from '@emotion/styled';
@@ -58,15 +57,13 @@ interface ComponentProps {
     testId?: string;
     /**
      * The horizontal spacing size.
-     * In flex containers, this value is a multiplier of the theme’s `baseSpacing`.
-     * In non-flex containers, it is interpreted as a raw pixel value.
+     * The value is a multiplier of the configured `baseSpacing`, in flex and non-flex containers alike.
      * Can be defined as a static number or a responsive `SpacerObject`.
      */
     x?: SpacerObject | number;
     /**
      * The vertical spacing size.
-     * In flex containers, this value is a multiplier of the theme’s `baseSpacing`.
-     * In non-flex containers, it is interpreted as a raw pixel value.
+     * The value is a multiplier of the configured `baseSpacing`, in flex and non-flex containers alike.
      * Can be defined as a static number or a responsive `SpacerObject`.
      */
     y?: SpacerObject | number;
@@ -81,6 +78,7 @@ interface ComponentProps {
  * but plays a structural role in layout spacing. A `data-cy` attribute is applied for test targeting.
  *
  * @param props                 The component props.
+ * @param props.className       Additional class names for the spacer element.
  * @param props.isInline        Controls whether the spacer is rendered inline or as a block.
  * @param props.isNotStretching Prevents stretching in flex layouts if set to `true`.
  * @param props.maxX            Maximum horizontal spacing (multiplier or object).
@@ -102,7 +100,16 @@ interface ComponentProps {
  * />
  * ```
  */
-const Spacer = ({className, isInline = false, isNotStretching = false, maxX, maxY, testId = 'Spacer', x, y}: ComponentProps) => {
+const Spacer = ({
+    className,
+    isInline = false,
+    isNotStretching = false,
+    maxX,
+    maxY,
+    testId = 'Spacer',
+    x,
+    y
+}: ComponentProps) => {
     const classNames = [className, useDebug()];
 
     return (
@@ -133,7 +140,6 @@ interface SpacerElementProps {
     $y?: SpacerObject | number;
 }
 
-/* eslint-disable indent */
 const SpacerElement = styled.span<SpacerElementProps>`
     --nfq-grid-spacer-max-x-calc: calc(var(--nfq-grid-spacer-max-x) * var(--nfq-grid-base-spacing));
     --nfq-grid-spacer-max-y-calc: calc(var(--nfq-grid-spacer-max-y) * var(--nfq-grid-base-spacing));
@@ -154,4 +160,3 @@ const SpacerElement = styled.span<SpacerElementProps>`
     )};
     ${debugCss('spacer')}
 `;
-/* eslint-enable indent */
